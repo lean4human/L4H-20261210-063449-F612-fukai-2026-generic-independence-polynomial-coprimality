@@ -24,6 +24,30 @@
           "value": "作者用无公共零点的条件排除式 (26) 中隐藏费米子模归一化的退化。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnection and zero coordinates are allowed. The finite-set clique convention admits the empty clique. An empty induced domain gives the constant polynomial 1.",
+        "correspondence": {
+          "conclusion": "For each admissible pair one can choose a nonzero real multivariate polynomial whose nonvanishing implies the two independence polynomials have no common complex zero.",
+          "correspondence": "Fin n labels a finite vertex set, U.powerset filtered by independence implements Eq. (7), and univ minus K and aeval implement deletion and the two root tests.",
+          "definitions": "Page 3 gives Eq. (7) and the closed-neighborhood characterization. Their induced restriction, pairwise adjacency condition and vertex weights appear in the executable definitions.",
+          "hypotheses": "Finite simple ECF graph, a simplicial clique, and independent real vertex couplings. The chosen nonzero polynomial determines which coupling vectors must satisfy the conclusion.",
+          "reviewer": "site-review-PyrgfbQ_OdYr1KLMRxTOSrp5c1s7wAI4vJw-_9th3NA",
+          "scope": "The ECF context is that of Eq. (8). The precise algebraic genericity convention is made explicit. The p. 4 upper half-plane question starts from the common-root exclusion and has a different conclusion.",
+          "source_statement": "The opening of note [80] on p. 7 expects the coprimality condition after Eq. (26) to hold for generic couplings."
+        },
+        "dependencies": "The target uses Mathlib’s finite graph and polynomial operations. The source correspondence rests on Eq. (7), the definitions around Eq. (9), Eq. (26) and notes [63] and [80].",
+        "domains": "All finite simple graphs on Fin n, vertex subsets for the clique, real b and q, and a complex argument for each evaluation.",
+        "evidence": {
+          "audit_sha256": "2f78a490af7fde8de7af7ac0e5072635016bdb1166754cb138db0ecb0e9c898b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc91b481a525b8e0e82192c6fd56576dea3483067fef2e13af37d391a11ac1fd"
+        },
+        "nonvacuity": "Nonzero q over the infinite field ℝ has a nonvanishing evaluation, and the edgeless graph supplies admissible graph and clique inputs.",
+        "preparer": "site-publication-406e27c2c17e96463b60251e459bf153af4ead59",
+        "reviewer": "site-review-PyrgfbQ_OdYr1KLMRxTOSrp5c1s7wAI4vJw-_9th3NA",
+        "source_sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30",
+        "target_digest": "21ff380c17fcdf5057cb9d2321b0651db7063e2aa1975274f6d0db6d3739e5be"
+      },
       "source": {
         "authors": [
           "Kohei Fukai",
@@ -36,7 +60,7 @@
         "revision": "406e27c2c17e96463b60251e459bf153af4ead59",
         "sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21ff380c17fcdf5057cb9d2321b0651db7063e2aa1975274f6d0db6d3739e5be"
     }
   }
