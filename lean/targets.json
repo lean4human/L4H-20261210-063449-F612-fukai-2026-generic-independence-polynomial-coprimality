@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063449-F612-fukai-2026-generic-independence-polynomial-coprimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph that is claw-free and even-hole-free, and let $K_s$ be a simplicial clique of $G$. For a real coupling vector $b=(b_j)_{j\\in V(G)}$ and $U\\subseteq V(G)$, define\n$$\nP_{G[U],b}(x)=\n\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}\n(-x)^{|S|}\\prod_{j\\in S}b_j^2.\n$$\nWrite $P_{G,b}=P_{G[V(G)],b}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$. For every such pair $(G,K_s)$, does there exist a nonzero polynomial $Q\\in\\mathbb R[t_j:j\\in V(G)]$ such that for every $b\\in\\mathbb R^{V(G)}$ with $Q(b)\\ne 0$, the polynomials $P_{G,b}$ and $P_{G\\setminus K_s,b}$ have no common zero in $\\mathbb C$?",
+          "title": "Fukai–Yoshida–Katsura conjecture on generic coprimality after simplicial clique deletion",
+          "value": "The authors use the absence of a common zero to exclude a degeneracy in the normalization of hidden fermion modes in Eq. (26)."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，且无爪、无偶洞，$K_s$ 为 $G$ 的一个单纯团。对实耦合向量 $b=(b_j)_{j\\in V(G)}$ 和 $U\\subseteq V(G)$，定义\n$$\nP_{G[U],b}(x)=\n\\sum_{\\substack{S\\subseteq U\\\\S\\text{ 为 }G\\text{ 的独立集}}}\n(-x)^{|S|}\\prod_{j\\in S}b_j^2.\n$$\n记 $P_{G,b}=P_{G[V(G)],b}$、$G\\setminus K_s=G[V(G)\\setminus K_s]$。对每一对这样的 $(G,K_s)$，是否都存在非零多项式 $Q\\in\\mathbb R[t_j:j\\in V(G)]$，使得每个满足 $Q(b)\\ne 0$ 的 $b\\in\\mathbb R^{V(G)}$ 都让 $P_{G,b}$ 与 $P_{G\\setminus K_s,b}$ 在 $\\mathbb C$ 中没有公共零点？",
+          "title": "Fukai、Yoshida 与 Katsura 关于删去单纯团后带权独立多项式泛型互素的猜想",
+          "value": "作者用无公共零点的条件排除式 (26) 中隐藏费米子模归一化的退化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kohei Fukai",
+          "Hironobu Yoshida",
+          "Hosho Katsura"
+        ],
+        "locator": "Printed and PDF p. 7, the opening sentence of note [80]. It refers to the common-root exclusion for $P_G$ and $P_{G\\setminus K_s}$ immediately after Eq. (26).",
+        "path": "README.md",
+        "prior_credit": "Fukai, Yoshida and Katsura state the generic-coprimality expectation in note [80]. They also exhibit a four-vertex path with a common zero at $x=1$ for uniform unit couplings and the middle-edge clique $K_s=\\{2,3\\}$.",
+        "revision": "406e27c2c17e96463b60251e459bf153af4ead59",
+        "sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30"
+      },
+      "state": "preparing",
+      "target_digest": "21ff380c17fcdf5057cb9d2321b0651db7063e2aa1975274f6d0db6d3739e5be"
+    }
+  }
 }
