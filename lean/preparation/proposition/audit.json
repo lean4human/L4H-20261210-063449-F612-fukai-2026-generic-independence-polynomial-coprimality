@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin n covers the empty and disconnected cases. The forbidden induced subgraphs impose no connectivity requirement.",
+      "clause": "finite-ecf-graph",
+      "conclusion": "For each eligible graph and clique, the subsequent obligation concerns the existence of a generic coupling region.",
+      "definitions": "SimpleGraph is undirected and loopless. ClawFree forbids three distinct nonadjacent leaves at a common center.",
+      "dependencies": "Fin and SimpleGraph encode the finite graph and adjacency relation. DecidableRel on finite adjacency carries no extra graph hypothesis.",
+      "hypotheses": "ClawFree and EvenHoleFree precede the target implication. The second predicate forbids injectively indexed induced cycles of even length at least four.",
+      "nonvacuity": "An edgeless graph on two vertices satisfies both forbidden-subgraph conditions and admits a singleton simplicial clique.",
+      "quantifiers": "For every size n and every simple graph on Fin n, followed by a choice of clique.",
+      "scope_and_credit": "Page 2, Fig. 1 and the ECF graph setting preceding Eq. (6) supply the graph class used for the operators in Eq. (8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A neighborhood remainder may be empty. The pairwise adjacency convention in the frozen definition also admits an empty K.",
+      "clause": "simplicial-clique",
+      "conclusion": "The definition selects the cliques allowed in the generic coprimality proposition for the given G.",
+      "definitions": "IsClique checks mutual adjacency of distinct vertices. Inserting j into neighborFinset j gives the closed neighborhood.",
+      "dependencies": "Simplicial uses SimpleGraph.IsClique, neighborFinset and finite set difference with the same adjacency relation.",
+      "hypotheses": "The vertex subset K is a clique and each set difference of a closed neighborhood by K is also a clique.",
+      "nonvacuity": "A singleton of an isolated vertex meets the clique and neighborhood requirements with the empty remainder.",
+      "quantifiers": "The clique ranges over finite vertex subsets K. Its neighborhood test runs for every vertex j belonging to K.",
+      "scope_and_credit": "The closed-neighborhood characterization comes from p. 3 after Eq. (9), illustrated by Fig. 3. N_G[j] denotes the paper’s Γ[j].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes 1. A zero coordinate kills only terms whose independent set contains the corresponding vertex.",
+      "clause": "weighted-polynomial",
+      "conclusion": "The product for a set S of size k is the power (−X)^k multiplied by the product of the real squared couplings on S.",
+      "definitions": "Filtering the powerset by IsIndepSet implements pairwise nonadjacency. Each factor −C(b j ^ 2) times X yields the sign and the squared weight.",
+      "dependencies": "Mathlib finite sums and products, powerset, IsIndepSet and the real polynomial constructors C and X supply the definition.",
+      "hypotheses": "The coupling vector is real with one coordinate per vertex. The induced subgraph inherits adjacency on U.",
+      "nonvacuity": "The constant term is 1, since each nonempty independent set contributes a multiple of X.",
+      "quantifiers": "For each U and b, sum over every independent S contained in U and multiply one factor for every vertex j of S.",
+      "scope_and_credit": "Equation (7) on p. 3 gives this signed weighted independence polynomial. Induced restriction keeps exactly the relevant independent sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full deletion gives the empty-domain polynomial 1. Empty deletion gives two copies of the original polynomial.",
+      "clause": "induced-deletion",
+      "conclusion": "The polynomial pair is the full weighted polynomial and the weighted polynomial of the vertex-deleted induced subgraph.",
+      "definitions": "Finset.univ means V(G). Finset.univ minus K means V(G) with the clique vertices removed and the original adjacency on the remainder.",
+      "dependencies": "FukaiCoprimality.P evaluates over its supplied U using the ambient graph’s independent-set predicate.",
+      "hypotheses": "The same G and real b are used in both expressions. Subsets of the remaining domain use only the surviving couplings.",
+      "nonvacuity": "A clique can delete only part of the graph. A singleton deletion in a two-vertex edgeless graph leaves one vertex.",
+      "quantifiers": "For each fixed G, K and b the two evaluations are taken on the whole vertex set and on its complement of K.",
+      "scope_and_credit": "The two polynomial arguments are the pair P_G and P_{G minus K_s} specified on p. 7 immediately after Eq. (26).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual real coupling coordinates may be zero whenever q at that vector is nonzero. For n = 0, q is constant.",
+      "clause": "generic-couplings",
+      "conclusion": "All exceptional coupling vectors must lie in the zero locus of a single nonzero real polynomial for the fixed pair.",
+      "definitions": "MvPolynomial (Fin n) ℝ is the real polynomial ring in the vertex coordinates and MvPolynomial.eval b q substitutes those coordinates.",
+      "dependencies": "Only the real field and finite-coordinate multivariate polynomial evaluation are used to formulate the genericity condition.",
+      "hypotheses": "The witness q is a nonzero polynomial. The common-zero exclusion must hold for every b with nonzero evaluated q.",
+      "nonvacuity": "A nonzero real polynomial cannot vanish at every coordinate vector over the infinite field ℝ, so the quantified region is nonempty.",
+      "quantifiers": "Choose one q for each fixed admissible pair G and K before ranging over all real b with q evaluated at b nonzero.",
+      "scope_and_credit": "Note [63] excludes fine-tuned degeneracies. The precise nonzero-polynomial convention is supplied by this formalization of note [80].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 both polynomials are 1. Root multiplicity is irrelevant to the stated exclusion of a shared zero.",
+      "clause": "no-common-zero",
+      "conclusion": "The Lean negation of the conjunction of zero evaluations states exactly the positive no-common-zero expectation.",
+      "definitions": "The real polynomials are evaluated in ℂ using aeval. A common zero requires both evaluations at the identical x to vanish.",
+      "dependencies": "This clause uses the two instances of P and the real-to-complex evaluation map. The root-location declaration begins with this exclusion as a hypothesis.",
+      "hypotheses": "The graph, clique and generic-coupling hypotheses are inherited. No independent dissipation parameter is needed in this proposition.",
+      "nonvacuity": "With two isolated vertices and singleton deletion, both polynomials share the surviving vertex factor on an open set of real couplings.",
+      "quantifiers": "Once G, K, q and an admissible b are fixed, every complex x is tested in both weighted polynomials.",
+      "scope_and_credit": "Fukai, Yoshida and Katsura state the expectation in note [80]. Their uniform four-vertex path demonstrates a tuned exception at x = 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc91b481a525b8e0e82192c6fd56576dea3483067fef2e13af37d391a11ac1fd",
+  "repository": "lean4human/L4H-20261210-063449-F612-fukai-2026-generic-independence-polynomial-coprimality",
+  "reviewer_operation": "site-review-PyrgfbQ_OdYr1KLMRxTOSrp5c1s7wAI4vJw-_9th3NA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the whole frozen obligation from the finite ECF graph, clique and real weights through the signed induced-subgraph sums and deletion, the per-pair genericity witness and the simultaneous complex zero test. The p. 2 graph context and p. 3 definitions feed the p. 7 expectation and its Eq. (26) referent. The condition on genericity makes explicit the convention suggested by note [63]. The example in note [80] and the separate root-location expectation carry their own scope and credit.",
+  "source_digest": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30",
+  "target_id": "proposition"
+}

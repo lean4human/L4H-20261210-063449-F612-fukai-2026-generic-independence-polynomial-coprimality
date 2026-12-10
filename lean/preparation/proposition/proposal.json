@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph that is claw-free and even-hole-free",
+      "id": "finite-ecf-graph",
+      "lean_fragment": "  ∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (K : Finset (Fin n)),\n    FukaiCoprimality.ClawFree G → FukaiCoprimality.EvenHoleFree G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A clique $K_s$ is simplicial when $N_G[j]\\setminus K_s$ is a clique for every $j\\in K_s$, where $N_G[j]$ denotes the closed neighborhood of $j$.",
+      "id": "simplicial-clique",
+      "lean_fragment": "  G.IsClique (K : Set α) ∧\n    ∀ j ∈ K, G.IsClique ((insert j (G.neighborFinset j) \\ K : Finset α) : Set α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{G[U],b}(x)=\n\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}\n(-x)^{|S|}\\prod_{j\\in S}b_j^2.\n$$",
+      "id": "weighted-polynomial",
+      "lean_fragment": "def FukaiCoprimality.configurations {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) : Finset (Finset α) :=\n  U.powerset.filter fun S => G.IsIndepSet (S : Set α)\n\n/-- Eq. (7) for the subgraph induced by U. -/\nnoncomputable def FukaiCoprimality.P {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) (b : α → ℝ) : ℝ[X] :=\n  ∑ S ∈ FukaiCoprimality.configurations G U, ∏ j ∈ S, -(C (b j ^ 2)) * X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_{G,b}=P_{G[V(G)],b}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$.",
+      "id": "induced-deletion",
+      "lean_fragment": "        ∀ x : ℂ, ¬ ((FukaiCoprimality.P G Finset.univ b).aeval x = 0 ∧\n          (FukaiCoprimality.P G (Finset.univ \\ K) b).aeval x = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair $(G,K_s)$, does there exist a nonzero polynomial $Q\\in\\mathbb R[t_j:j\\in V(G)]$ such that for every $b\\in\\mathbb R^{V(G)}$ with $Q(b)\\ne 0$",
+      "id": "generic-couplings",
+      "lean_fragment": "    ∃ q : MvPolynomial (Fin n) ℝ, q ≠ 0 ∧\n      ∀ b : Fin n → ℝ, MvPolynomial.eval b q ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the polynomials $P_{G,b}$ and $P_{G\\setminus K_s,b}$ have no common zero in $\\mathbb C$?",
+      "id": "no-common-zero",
+      "lean_fragment": "        ∀ x : ℂ, ¬ ((FukaiCoprimality.P G Finset.univ b).aeval x = 0 ∧\n          (FukaiCoprimality.P G (Finset.univ \\ K) b).aeval x = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-406e27c2c17e96463b60251e459bf153af4ead59",
+  "reading": {
+    "en": {
+      "contribution": "The proposition spells out the signed independent-set sum for both vertex domains and gives generic couplings a precise algebraic meaning through a nonzero real polynomial for each graph and clique.",
+      "credit": "Kohei Fukai, Hironobu Yoshida and Hosho Katsura state the generic coprimality expectation in note [80] of arXiv:2603.22163v1. They give a tuned four-vertex path with a common root at one.",
+      "motivation": "In Eq. (26), a common root of the full and clique-deleted weighted independence polynomials makes the hidden fermion mode normalization vanish.",
+      "statement": "Let $G$ be a finite simple graph that is claw-free and even-hole-free, and let $K_s$ be a simplicial clique of $G$. For a real coupling vector $b=(b_j)_{j\\in V(G)}$ and $U\\subseteq V(G)$, define\n$$\nP_{G[U],b}(x)=\n\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}\n(-x)^{|S|}\\prod_{j\\in S}b_j^2.\n$$\nWrite $P_{G,b}=P_{G[V(G)],b}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$. For every such pair $(G,K_s)$, does there exist a nonzero polynomial $Q\\in\\mathbb R[t_j:j\\in V(G)]$ such that for every $b\\in\\mathbb R^{V(G)}$ with $Q(b)\\ne 0$, the polynomials $P_{G,b}$ and $P_{G\\setminus K_s,b}$ have no common zero in $\\mathbb C$?",
+      "title": "Fukai–Yoshida–Katsura conjecture on generic coprimality after simplicial clique deletion"
+    },
+    "zh": {
+      "contribution": "形式化对两个顶点域写出带符号的独立集求和，并用随图和团选取的非零实多项式的零集补集精确表述泛型耦合。",
+      "credit": "Fukai、Yoshida 与 Katsura 在 arXiv:2603.22163v1 的脚注 [80] 提出泛型互素预期，并给出均匀耦合的四顶点路径，其公共零点为 1。",
+      "motivation": "式 (26) 中，整图和删团诱导子图的带权独立多项式若有公共零点，相应隐藏费米子模的归一化因子就会为零。",
+      "statement": "设 $G$ 为有限简单图，且无爪、无偶洞，$K_s$ 为 $G$ 的一个单纯团。对实耦合向量 $b=(b_j)_{j\\in V(G)}$ 和 $U\\subseteq V(G)$，定义\n$$\nP_{G[U],b}(x)=\n\\sum_{\\substack{S\\subseteq U\\\\S\\text{ 为 }G\\text{ 的独立集}}}\n(-x)^{|S|}\\prod_{j\\in S}b_j^2.\n$$\n记 $P_{G,b}=P_{G[V(G)],b}$、$G\\setminus K_s=G[V(G)\\setminus K_s]$。对每一对这样的 $(G,K_s)$，是否都存在非零多项式 $Q\\in\\mathbb R[t_j:j\\in V(G)]$，使得每个满足 $Q(b)\\ne 0$ 的 $b\\in\\mathbb R^{V(G)}$ 都让 $P_{G,b}$ 与 $P_{G\\setminus K_s,b}$ 在 $\\mathbb C$ 中没有公共零点？",
+      "title": "Fukai、Yoshida 与 Katsura 关于删去单纯团后带权独立多项式泛型互素的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063449-F612-fukai-2026-generic-independence-polynomial-coprimality",
+  "review_scope": {
+    "boundary_cases": "Disconnection and zero coordinates are allowed. The finite-set clique convention admits the empty clique. An empty induced domain gives the constant polynomial 1.",
+    "correspondence": {
+      "conclusion": "For each admissible pair one can choose a nonzero real multivariate polynomial whose nonvanishing implies the two independence polynomials have no common complex zero.",
+      "correspondence": "Fin n labels a finite vertex set, U.powerset filtered by independence implements Eq. (7), and univ minus K and aeval implement deletion and the two root tests.",
+      "definitions": "Page 3 gives Eq. (7) and the closed-neighborhood characterization. Their induced restriction, pairwise adjacency condition and vertex weights appear in the executable definitions.",
+      "hypotheses": "Finite simple ECF graph, a simplicial clique, and independent real vertex couplings. The chosen nonzero polynomial determines which coupling vectors must satisfy the conclusion.",
+      "reviewer": "site-review-PyrgfbQ_OdYr1KLMRxTOSrp5c1s7wAI4vJw-_9th3NA",
+      "scope": "The ECF context is that of Eq. (8). The precise algebraic genericity convention is made explicit. The p. 4 upper half-plane question starts from the common-root exclusion and has a different conclusion.",
+      "source_statement": "The opening of note [80] on p. 7 expects the coprimality condition after Eq. (26) to hold for generic couplings."
+    },
+    "dependencies": "The target uses Mathlib’s finite graph and polynomial operations. The source correspondence rests on Eq. (7), the definitions around Eq. (9), Eq. (26) and notes [63] and [80].",
+    "domains": "All finite simple graphs on Fin n, vertex subsets for the clique, real b and q, and a complex argument for each evaluation.",
+    "nonvacuity": "Nonzero q over the infinite field ℝ has a nonvanishing evaluation, and the edgeless graph supplies admissible graph and clique inputs.",
+    "preparer": "site-publication-406e27c2c17e96463b60251e459bf153af4ead59",
+    "reviewer": "site-review-PyrgfbQ_OdYr1KLMRxTOSrp5c1s7wAI4vJw-_9th3NA",
+    "source_sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30",
+    "target_digest": "21ff380c17fcdf5057cb9d2321b0651db7063e2aa1975274f6d0db6d3739e5be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kohei Fukai",
+      "Hironobu Yoshida",
+      "Hosho Katsura"
+    ],
+    "locator": "Printed and PDF p. 7, the opening sentence of note [80]. It refers to the common-root exclusion for $P_G$ and $P_{G\\setminus K_s}$ immediately after Eq. (26).",
+    "path": "README.md",
+    "prior_credit": "Fukai, Yoshida and Katsura state the generic-coprimality expectation in note [80]. They also exhibit a four-vertex path with a common zero at $x=1$ for uniform unit couplings and the middle-edge clique $K_s=\\{2,3\\}$.",
+    "revision": "406e27c2c17e96463b60251e459bf153af4ead59",
+    "sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30"
+  },
+  "source_digest": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30",
+  "sources": {
+    "README.md": {
+      "sha256": "ddf583928e928f856e058ccd908f02c9cf5e5eb7d925c8e46745680129389d30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Polynomial\n\n/-- No induced claw with three distinct, mutually nonadjacent leaves. -/\ndef FukaiCoprimality.ClawFree {α : Type*} (G : SimpleGraph α) : Prop :=\n  ∀ v a b c : α, a ≠ b → a ≠ c → b ≠ c →\n    G.Adj v a → G.Adj v b → G.Adj v c →\n    ¬ G.Adj a b → ¬ G.Adj a c → ¬ G.Adj b c → False\n\n/-- No induced cycle of even length at least four. -/\ndef FukaiCoprimality.EvenHoleFree {α : Type*} (G : SimpleGraph α) : Prop :=\n  ∀ m : ℕ, 4 ≤ m → Even m → ∀ f : Fin m → α, Function.Injective f →\n    ¬ (∀ i j : Fin m, G.Adj (f i) (f j) ↔\n      ((i.val + 1) % m = j.val ∨ (j.val + 1) % m = i.val))\n\n/-- A clique with the closed-neighborhood property on p. 3. -/\ndef FukaiCoprimality.Simplicial {α : Type*} [Fintype α] [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (K : Finset α) : Prop :=\n  G.IsClique (K : Set α) ∧\n    ∀ j ∈ K, G.IsClique ((insert j (G.neighborFinset j) \\ K : Finset α) : Set α)\n\n/-- The independent subsets of the vertex set U. -/\ndef FukaiCoprimality.configurations {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) : Finset (Finset α) :=\n  U.powerset.filter fun S => G.IsIndepSet (S : Set α)\n\n/-- Eq. (7) for the subgraph induced by U. -/\nnoncomputable def FukaiCoprimality.P {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) (b : α → ℝ) : ℝ[X] :=\n  ∑ S ∈ FukaiCoprimality.configurations G U, ∏ j ∈ S, -(C (b j ^ 2)) * X\n\n/-- Footnote [80] with genericity taken in the real coupling parameters. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (K : Finset (Fin n)),\n    FukaiCoprimality.ClawFree G → FukaiCoprimality.EvenHoleFree G →\n    FukaiCoprimality.Simplicial G K →\n    ∃ q : MvPolynomial (Fin n) ℝ, q ≠ 0 ∧\n      ∀ b : Fin n → ℝ, MvPolynomial.eval b q ≠ 0 →\n        ∀ x : ℂ, ¬ ((FukaiCoprimality.P G Finset.univ b).aeval x = 0 ∧\n          (FukaiCoprimality.P G (Finset.univ \\ K) b).aeval x = 0)\n",
+    "state": "preparing",
+    "target_digest": "21ff380c17fcdf5057cb9d2321b0651db7063e2aa1975274f6d0db6d3739e5be"
+  },
+  "target_id": "proposition"
+}
